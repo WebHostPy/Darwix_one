@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Empathy Engine | Pro Split-View</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microphone-lines animate-pulse"></i>
+                <h1>Empathy<span>Engine</span></h1>
+            </div>
+            <p class="subtitle">Giving AI a Human Soul through Vocal Modulation</p>
+        </header>
+
+        <main>
+            <div class="split-layout">
+                <section class="glass-card left-card">
+                    <div class="input-area">
+                        <label for="text-input">Source Sentiment</label>
+                        <textarea id="text-input" placeholder="Type something expressive here..."></textarea>
+                        
+                        <div class="voice-selector">
+                            <span>Voice:</span>
+                            <select id="voice-select">
+                                <option value="en-US-GuyNeural">US - Guy (Dynamic)</option>
+                                <option value="en-US-AriaNeural">US - Aria (Smooth)</option>
+                                <option value="en-GB-RyanNeural">UK - Ryan (Sophisticated)</option>
+                                <option value="en-GB-SoniaNeural">UK - Sonia (Warm)</option>
+                            </select>
+                        </div>
+
+                        <button id="synthesize-btn" class="primary-btn">
+                            <span>Generate Voice</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="glass-card right-card">
+                    <div class="output-area">
+                        <div id="idle-placeholder">
+                            <i class="fa-solid fa-waveform-lines" style="font-size: 4rem; opacity: 0.3; margin-bottom: 1rem;"></i>
+                            <p style="opacity: 0.5;">Enter text to analyze sentiment</p>
+                        </div>
+
+                        <div id="status-display" class="hidden">
+                            <div class="loader"></div>
+                            <p>Analyzing Sentiment...</p>
+                        </div>
+
+                        <div id="result-display" class="hidden">
+                            <h3 class="section-title">Primary Emotion</h3>
+                            <div class="emotion-badge">
+                                <i id="emotion-icon"></i>
+                                <span id="emotion-label">Joy</span>
+                                <div class="intensity-bar">
+                                    <div id="intensity-fill"></div>
+                                </div>
+                            </div>
+
+                            <h3 class="section-title">Vocal Modulation</h3>
+                            <div class="parameters-grid">
+                                <div class="param-item">
+                                    <span class="param-label">Rate</span>
+                                    <span id="param-rate" class="param-value">+0%</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">Pitch</span>
+                                    <span id="param-pitch" class="param-value">+0Hz</span>
+                                </div>
+                                <div class="param-item">
+                                    <span class="param-label">Volume</span>
+                                    <span id="param-volume" class="param-value">+0%</span>
+                                </div>
+                            </div>
+
+                            <h3 class="section-title">Full Breakdown</h3>
+                            <div id="breakdown-container" class="breakdown-grid"></div>
+
+                            <p id="sentiment-summary" class="summary-text"></p>
+
+                            <div class="audio-player-container">
+                                <audio id="audio-player" controls></audio>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Darwix One Expression Suite</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
